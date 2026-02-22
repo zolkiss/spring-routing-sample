@@ -1,0 +1,20 @@
+package hu.zolkiss.pt;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.function.RouterFunction;
+import org.springframework.web.servlet.function.RouterFunctions;
+import org.springframework.web.servlet.function.ServerResponse;
+
+@Configuration
+public class RouterConfig {
+    @Bean
+    public RouterFunction<ServerResponse> testEndpoints() {
+        return RouterFunctions.route()
+                .path("/rootPath", customizer -> customizer
+                        .GET("/subPathOne", request -> ServerResponse.ok().build())
+                        .GET("/subPathTwo", request -> ServerResponse.ok().build()))
+                .build();
+
+    }
+}
